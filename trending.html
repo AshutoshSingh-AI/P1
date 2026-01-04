@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision | Trending</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:"Poppins",sans-serif;
+    }
+
+    body.dark-theme{
+        background:#0f0f0f;
+        color:white;
+    }
+
+    /* NAVBAR */
+    .navbar{
+        background:#000;
+        padding:15px 40px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .nav-left{
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
+
+    .logo{
+        height:36px;
+    }
+
+    .brand{
+        color:#e50914;
+        font-size:20px;
+        font-weight:600;
+    }
+
+    .nav-links a{
+        color:white;
+        text-decoration:none;
+        margin-left:22px;
+        font-size:14px;
+    }
+
+    .nav-links a:hover,
+    .nav-links .active{
+        color:#e50914;
+    }
+
+    .btn-nav{
+        background:#e50914;
+        padding:6px 14px;
+        border-radius:20px;
+    }
+
+    /* HERO */
+    .trending-hero{
+        padding:70px 40px;
+        background:
+          linear-gradient(to right, rgba(0,0,0,.85), rgba(0,0,0,.4)),
+          url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba") center/cover;
+    }
+
+    .trending-hero h1{
+        font-size:42px;
+        margin-bottom:10px;
+    }
+
+    .trending-hero p{
+        color:#ccc;
+    }
+
+    /* MOVIES */
+    .movies-section{
+        padding:50px 40px;
+    }
+
+    .movie-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:25px;
+    }
+
+    .movie-card{
+        background:#1a1a1a;
+        border-radius:14px;
+        overflow:hidden;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .movie-card:hover{
+        transform:scale(1.06);
+    }
+
+    .movie-card img{
+        width:100%;
+        height:280px;
+        object-fit:cover;
+    }
+
+    .movie-info{
+        padding:12px;
+    }
+
+    .movie-info h4{
+        font-size:15px;
+    }
+
+    /* FOOTER */
+    .footer{
+        background:#000;
+        padding:25px;
+        text-align:center;
+        color:#777;
+        font-size:14px;
+        margin-top:40px;
+    }
+    </style>
+</head>
+
+<body class="dark-theme">
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-left">
+        <img src="./logo.png" alt="Vision Logo" class="logo">
+        <span class="brand">Vision</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index2.html">Home</a>
+        <a href="trending.html" class="active">Trending</a>
+        <a href="genres.html">Genres</a>
+        <a href="about.html">About</a>
+        <a href="login.html" class="btn-nav">Login</a>
+    </nav>
+</header>
+
+<!-- HERO BANNER -->
+<section class="trending-hero">
+    <h1>Trending on Vision</h1>
+    <p>What the world is watching right now</p>
+</section>
+
+<!-- MOVIES GRID -->
+<section class="movies-section">
+    <div class="movie-grid" id="trendingGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2025 Vision Inc. All Rights Reserved.</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+const trendingMovies = [
+  { title: "Oppenheimer", img: "https://m.media-amazon.com/images/S/pv-target-images/38357a3f1a8638010d49d72613cc0f6f16cce21d5f8067172619c090540c90b4.jpg" },
+  { title: "Barbie", img: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/807e9d176111427.64c7fcb8181be.jpg" },
+  { title: "Guardians of the Galaxy Vol. 3", img: "https://sportshub.cbsistatic.com/i/2023/04/03/2e7f8fe3-4aec-404d-813c-3f8034ab935b/guardians-of-the-galaxy-3-imax-poster.jpg" },
+  { title: "The Flash", img: "https://m.media-amazon.com/images/M/MV5BZDcwMzU4NWYtODIzZi00Yzg4LWJhOTAtOTQ2ZDA4NmFlYmFlXkEyXkFqcGdeQXVyMTY1MTU3NDY5._V1_.jpg" },
+  { title: "Mission Impossible: Dead Reckoning", img: "https://m.media-amazon.com/images/M/MV5BNDFkZjllNWMtNzZhNS00MTc5LTk2MTAtN2VhZTUzNDI3MzRiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+  { title: "Spider-Man: Across the Spider-Verse", img: "https://m.media-amazon.com/images/M/MV5BMzI0NmVkMjEtYmY4MS00ZDMxLTlkZmEtMzU4MDQxYTMzMjU2XkEyXkFqcGdeQXVyMzQ0MzA0NTM@._V1_FMjpg_UX1000_.jpg" }
+];
+
+const trendingGrid = document.getElementById("trendingGrid");
+
+trendingMovies.forEach(movie => {
+    const card = document.createElement("div");
+    card.className = "movie-card";
+    card.innerHTML = `
+        <img src="${movie.img}" alt="${movie.title}">
+        <div class="movie-info">
+            <h4>${movie.title}</h4>
+        </div>
+    `;
+    trendingGrid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

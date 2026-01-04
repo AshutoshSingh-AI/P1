@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision – Login</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins", sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:#fff;
+}
+
+/* MAIN WRAPPER */
+.auth-wrapper{
+  display:flex;
+  min-height:100vh;
+}
+
+/* LEFT SIDE */
+.auth-left{
+  width:40%;
+  padding:60px;
+  background:radial-gradient(circle at top, #1a1a1a, #0f0f0f);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#e50914;
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:40px;
+}
+
+.auth-left h2{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  color:#aaa;
+  margin-bottom:30px;
+  font-size:14px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.tabs button{
+  flex:1;
+  padding:10px;
+  background:#1f1f1f;
+  border:none;
+  color:#fff;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.tabs .active{
+  background:#e50914;
+}
+
+/* INPUTS */
+.auth-left input{
+  width:100%;
+  padding:14px;
+  background:#1c1c1c;
+  border:none;
+  border-radius:8px;
+  color:#fff;
+  margin-bottom:15px;
+  font-size:14px;
+}
+
+.auth-left input:focus{
+  outline:2px solid #e50914;
+}
+
+/* FORGOT */
+.forgot{
+  text-align:right;
+  margin-bottom:20px;
+}
+
+.forgot a{
+  color:#e50914;
+  font-size:13px;
+  text-decoration:none;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  width:100%;
+  padding:14px;
+  background:#e50914;
+  border:none;
+  border-radius:30px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.login-btn:hover{
+  background:#b0060f;
+  transform:translateY(-2px);
+}
+
+/* OR */
+.or{
+  text-align:center;
+  margin:25px 0;
+  color:#777;
+  font-size:13px;
+}
+
+/* SOCIAL */
+.social{
+  display:flex;
+  gap:15px;
+}
+
+.social button{
+  flex:1;
+  padding:12px;
+  background:#1f1f1f;
+  border:none;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* BOTTOM */
+.bottom-text{
+  margin-top:25px;
+  font-size:14px;
+  color:#aaa;
+  text-align:center;
+}
+
+.bottom-text a{
+  color:#e50914;
+  text-decoration:none;
+}
+
+/* RIGHT SIDE */
+.auth-right{
+  width:60%;
+  padding:80px;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.15), transparent),
+    linear-gradient(to bottom, #000, #1a0000);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.badge{
+  display:inline-block;
+  background:#2a0f10;
+  color:#e50914;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  width:max-content;
+  margin-bottom:20px;
+}
+
+.auth-right h1{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.auth-right p{
+  max-width:500px;
+  color:#ccc;
+  line-height:1.6;
+}
+
+/* REVIEW */
+.review{
+  margin-top:40px;
+  background:#1a1a1a;
+  padding:20px;
+  border-radius:14px;
+  max-width:420px;
+  border-left:4px solid #e50914;
+}
+
+.review span{
+  font-size:13px;
+  color:#999;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .auth-wrapper{
+    flex-direction:column;
+  }
+  .auth-left,.auth-right{
+    width:100%;
+  }
+  .auth-right{
+    padding:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT LOGIN -->
+  <div class="auth-left">
+    <div class="brand">🎬 Vision</div>
+
+    <h2>Welcome back</h2>
+    <p class="subtitle">Unlock your next favorite movie experience.</p>
+
+    <div class="tabs">
+      <button class="active">Log In</button>
+      <button>Sign Up</button>
+    </div>
+
+    <input type="email" id="email" placeholder="Email address">
+    <input type="password" id="password" placeholder="Password">
+
+    <div class="forgot">
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <button class="login-btn" onclick="handleLogin()">Log In</button>
+
+    <p class="or">or continue with</p>
+
+    <div class="social">
+      <button>Google</button>
+      <button>X</button>
+    </div>
+
+    <p class="bottom-text">
+      Don’t have an account? <a href="#">Sign up</a>
+    </p>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="auth-right">
+    <span class="badge">NEW RELEASE</span>
+
+    <h1>Experience movies like never before.</h1>
+
+    <p>
+      Join millions of movie lovers and discover curated collections,
+      exclusive reviews, and personalized recommendations.
+    </p>
+
+    <div class="review">
+      ⭐⭐⭐⭐⭐
+      <p>
+        “The best recommendation engine I’ve ever used.
+        Found hidden gems instantly.”
+      </p>
+      <span>— Sarah Jenkins, Film Critic</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function handleLogin(){
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    alert("Please fill all fields");
+    return;
+  }
+
+  if(email === "Ashu@admin.com" && password === "BSDK"){
+    alert("Login Successful!");
+    window.location.href = "index2.html";
+  }else{
+    alert("Invalid credentials!");
+  }
+}
+</script>
+
+</body>
+</html>

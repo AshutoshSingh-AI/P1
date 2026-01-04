@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision | About Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+<header class="navbar">
+    <div class="nav-left">
+        <img src="./logo.png" alt="Vision Logo" class="logo">
+        <span class="brand">Vision</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index2.html">Home</a>
+        <a href="trending.html">Trending</a>
+        <a href="genres.html">Genres</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="login.html" class="btn-nav">Login</a>
+    </nav>
+</header>
+
+<section class="about-hero fade-section">
+    <h1>Discover Cinema, <span>Curated for You</span></h1>
+    <p>
+        Vision blends intelligent recommendations with human curation
+        to help you find films that truly matter.
+    </p>
+</section>
+
+<section class="about-section fade-section">
+    <div class="about-card">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to cut through the noise of endless scrolling.
+            Vision combines advanced machine learning with expert human
+            insight to deliver movie recommendations that feel personal,
+            relevant, and meaningful.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h2>Why Vision?</h2>
+        <ul>
+            <li>🎯 Smart taste matching</li>
+            <li>🎬 Deep cuts & hidden gems</li>
+            <li>📱 Watchlist sync across devices</li>
+            <li>🤖 AI + Human curation</li>
+        </ul>
+    </div>
+</section>
+
+<section class="about-stats fade-section">
+    <div class="stat">
+        <h3>500k+</h3>
+        <p>Movies Indexed</p>
+    </div>
+    <div class="stat">
+        <h3>1.2M</h3>
+        <p>Active Users</p>
+    </div>
+    <div class="stat">
+        <h3>10M+</h3>
+        <p>Reviews Written</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2025 Vision Inc. All Rights Reserved.</p>
+</footer>
+
+<!-- SCRIPT (Smooth Fade-in Effect) -->
+<script>
+const sections = document.querySelectorAll(".fade-section");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
